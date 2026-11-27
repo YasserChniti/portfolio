@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasser Chniti · Data & BI Engineer</title>
+<meta name="description" content="Yasser Chniti, Data & BI engineer in Tunis. Looker Studio, Power BI, SQL, BigQuery. Query my portfolio live in your browser.">
+<meta property="og:title" content="Yasser Chniti · Data & BI Engineer">
+<meta property="og:description" content="Raw data in, decisions out. Run SQL on my portfolio, live in your browser.">
+<meta property="og:image" content="assets/yasser.jpg">
+<meta name="theme-color" content="#0A1424">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav" id="nav">
+  <a class="mono-logo" href="#top" aria-label="Yasser Chniti, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="22" width="5" height="9" rx="1" fill="currentColor" opacity=".45"/><rect x="17.5" y="15" width="5" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="26" y="9" width="5" height="22" rx="1" fill="var(--signal)"/></svg>
+    <span>Yasser Chniti</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="kbar-btn" id="kbarOpen" type="button" aria-haspopup="dialog">
+    <svg class="kb-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search or run SQL</span><kbd id="kbdHint">⌘K</kbd>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO STORY: name → raw data → insight -->
+  <section class="story" id="story" aria-label="Introduction">
+    <div class="story-sticky">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <h1 class="sr-only">Yasser Chniti, Data and BI Engineer</h1>
+      <div class="name-fallback" aria-hidden="true">Yasser<br>Chniti</div>
+
+      <div class="hero-copy" id="heroCopy">
+        <p class="hero-lede">Data &amp; BI engineer in Tunis. I turn scattered data into dashboards people actually decide with.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#playground">Query my portfolio</a>
+        </div>
+        <p class="avail"><span class="pulse" aria-hidden="true"></span>Taking freelance projects, remote worldwide</p>
+      </div>
+
+      <p class="story-cap" data-cap="1">This is what raw data looks like.</p>
+      <p class="story-cap" data-cap="2">This is what I hand to your leadership team.</p>
+
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span></span>Scroll</div>
+    </div>
+  </section>
+
+  <!-- SCORECARDS -->
+  <section class="scorecards" aria-label="Highlights">
+    <div class="sc">
+      <div class="sc-val"><span data-count="17.7" data-prefix="$" data-suffix="M" data-dec="1">$0M</span></div>
+      <div class="sc-lbl">Revenue tracked for one coffee brand</div>
+      <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,28 15,26 30,24 45,25 60,18 75,16 90,12 105,9 120,4"/></svg>
+    </div>
+    <div class="sc">
+      <div class="sc-val"><span data-count="61">0</span></div>
+      <div class="sc-lbl">Gyms reporting in one suite</div>
+      <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,26 15,24 30,25 45,20 60,19 75,14 90,13 105,8 120,6"/></svg>
+    </div>
+    <div class="sc">
+      <div class="sc-val"><span data-count="200" data-suffix="+">0</span></div>
+      <div class="sc-lbl">Dashboards delivered</div>
+      <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,29 15,27 30,23 45,22 60,17 75,15 90,10 105,8 120,3"/></svg>
+    </div>
+    <div class="sc">
+      <div class="sc-val"><span data-count="333" data-suffix="%">0%</span></div>
+      <div class="sc-lbl">ROAS on the top campaign I tracked</div>
+      <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,27 15,28 30,22 45,24 60,16 75,17 90,9 105,10 120,2"/></svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about wrap" aria-labelledby="aboutTitle">
+    <figure class="about-photo">
+      <img src="assets/yasser.jpg" alt="Portrait of Yasser Chniti" width="640" height="688" loading="lazy">
+    </figure>
+    <div class="about-text">
+      <h2 id="aboutTitle" class="h2">I build the whole pipe, not just the pretty end of it.</h2>
+      <p>Most dashboards fail before anyone opens them: the data underneath is late, split across six tools, or quietly wrong. I start there. Source connections, the model, the SQL, then the dashboard on top, so the numbers on screen are numbers you can defend in a board meeting.</p>
+      <p>I've done this for a 14-location coffee brand, a 61-gym fitness chain, an HR platform and an aerospace operations team. Final-year Data &amp; BI engineering at ESPRIT, Tunis.</p>
+      <ul class="chips" aria-label="Tools">
+        <li>Looker Studio</li><li>Power BI</li><li>Tableau</li><li>SQL</li><li>BigQuery</li><li>PostgreSQL</li><li>Python</li><li>GA4</li><li>Meta &amp; Google Ads APIs</li><li>Shopify</li><li>Klaviyo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work wrap" id="work" aria-labelledby="workTitle">
+    <div class="sec-head">
+      <h2 id="workTitle" class="h2">Selected work</h2>
+      <p class="sec-sub">Open a project to play with a working version of its dashboard. Numbers are illustrative, shaped like the real thing; client data stays confidential.</p>
+    </div>
+
+    <article class="proj" data-proj="birch">
+      <button class="proj-head" aria-expanded="false" aria-controls="p-birch">
+        <span class="proj-year">2025</span>
+        <span class="proj-title">Revenue intelligence for a 14-location coffee brand</span>
+        <span class="proj-meta">Looker Studio, Shopify, Square, Klaviyo, Python</span>
+        <span class="proj-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="proj-body" id="p-birch" hidden>
+        <div class="case-grid">
+          <div class="case-story">
+            <p><strong>The problem.</strong> In-store sales, the online shop, subscriptions and email all lived in different tools. Leadership couldn't see which shops were trending or which campaigns actually drove revenue.</p>
+            <p><strong>What I built.</strong> One daily-refresh pipeline across seven sources into an 8-tab Looker Studio suite, with Python ETL and an automated morning briefing that flags anomalies.</p>
+            <dl class="case-kpis">
+              <div><dt>Revenue tracked</dt><dd>$17.7M+</dd></div>
+              <div><dt>Orders analysed</dt><dd>1.8M+</dd></div>
+              <div><dt>Sources unified</dt><dd>7</dd></div>
+            </dl>
+          </div>
+          <div class="dash" id="dashBirch">
+            <div class="dash-bar">
+              <span class="dash-title">Revenue overview</span>
+              <div class="seg" role="group" aria-label="Channel">
+                <button class="on" data-ch="all">All</button><button data-ch="In-store">In-store</button><button data-ch="Online">Online</button><button data-ch="Subscription">Subs</button>
+              </div>
+            </div>
+            <div class="dash-kpis">
+              <div><span class="k-l">Revenue</span><span class="k-v" data-k="rev">–</span></div>
+              <div><span class="k-l">Orders</span><span class="k-v" data-k="ord">–</span></div>
+              <div><span class="k-l">Avg order</span><span class="k-v" data-k="aov">–</span></div>
+            </div>
+            <div class="chart" data-chart="trend"></div>
+            <div class="chart chart-tall" data-chart="loc"></div>
+            <p class="dash-note" data-note>Click a location to filter the trend.</p>
+          </div>
+        </div>
+        <details class="real-shot">
+          <summary>See the real dashboard (anonymised screenshot)</summary>
+          <div class="shot-frame"><img src="assets/birch-dashboard.jpg" alt="Anonymised screenshot of the coffee brand Looker Studio dashboard" loading="lazy"></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="proj" data-proj="gym">
+      <button class="proj-head" aria-expanded="false" aria-controls="p-gym">
+        <span class="proj-year">2025</span>
+        <span class="proj-title">Marketing intelligence for a 61-gym fitness chain</span>
+        <span class="proj-meta">Looker Studio, Google Ads, Meta, TikTok, GA4, SQL</span>
+        <span class="proj-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="proj-body" id="p-gym" hidden>
+        <div class="case-grid">
+          <div class="case-story">
+            <p><strong>The problem.</strong> Spend ran across Google, Meta and TikTok with no shared attribution. Nobody could tie a dollar of ads to a signed membership, per location.</p>
+            <p><strong>What I built.</strong> Unified ad pipelines and an 8-tab reporting suite linking spend to leads to membership contract value, plus reputation and local SEO tracking for every gym.</p>
+            <dl class="case-kpis">
+              <div><dt>Contract value tracked</dt><dd>$2.4M+</dd></div>
+              <div><dt>Leads per month</dt><dd>1,060+</dd></div>
+              <div><dt>Top campaign ROAS</dt><dd>333%</dd></div>
+            </dl>
+          </div>
+          <div class="dash" id="dashGym">
+            <div class="dash-bar">
+              <span class="dash-title">Spend vs leads, by gym</span>
+              <div class="seg" role="group" aria-label="Platform">
+                <button class="on" data-pf="all">All</button><button data-pf="Google">Google</button><button data-pf="Meta">Meta</button><button data-pf="TikTok">TikTok</button>
+              </div>
+            </div>
+            <div class="dash-kpis">
+              <div><span class="k-l">Monthly spend</span><span class="k-v" data-k="sp">–</span></div>
+              <div><span class="k-l">Leads</span><span class="k-v" data-k="ld">–</span></div>
+              <div><span class="k-l">Cost per lead</span><span class="k-v" data-k="cpl">–</span></div>
+            </div>
+            <div class="chart chart-tall" data-chart="scatter"></div>
+            <div class="chart" data-chart="roas"></div>
+            <p class="dash-note">Each dot is a gym. Hover for its numbers.</p>
+          </div>
+        </div>
+        <details class="real-shot">
+          <summary>See the real dashboard (anonymised screenshot)</summary>
+          <div class="shot-frame"><img src="assets/gym-dashboard.jpg" alt="Anonymised screenshot of the fitness chain Looker Studio dashboard" loading="lazy"></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="proj proj-nda">
+      <div class="proj-head">
+        <span class="proj-year">2025</span>
+        <span class="proj-title">HR recruitment intelligence platform</span>
+        <span class="proj-meta">Power BI, Spring Boot, Docker, Jenkins, MySQL</span>
+        <span class="nda">Under NDA</span>
+      </div>
+    </article>
+
+    <article class="proj proj-nda">
+      <div class="proj-head">
+        <span class="proj-year">2024</span>
+        <span class="proj-title">OpsConnect, claims operations for Airbus Atlantic</span>
+        <span class="proj-meta">Python, Angular, Spring Boot, AI anomaly detection</span>
+        <span class="nda">Under NDA</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- PLAYGROUND -->
+  <section class="playground" id="playground" aria-labelledby="pgTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pgTitle" class="h2">Don't take my word for it. Query it.</h2>
+        <p class="sec-sub">A real SQL database (DuckDB) running in your browser, loaded with 60,000 coffee orders, 16,000 rows of gym ad data and my project list. Pick a question or write your own.</p>
+      </div>
+
+      <div class="pg">
+        <div class="pg-presets" role="group" aria-label="Example questions">
+          <button data-q="loc">Which shop makes the most?</button>
+          <button data-q="month">Monthly revenue by channel</button>
+          <button data-q="cpl">Cheapest leads by platform</button>
+          <button data-q="gyms">Top 8 gyms by new members</button>
+          <button data-q="projects">My projects</button>
+          <button data-q="tables">What tables exist?</button>
+        </div>
+
+        <div class="pg-editor">
+          <label class="sr-only" for="sql">SQL query</label>
+          <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="pg-run">
+            <span class="pg-status" id="pgStatus" role="status">Ready when you are</span>
+            <button class="btn btn-solid" id="runSql" type="button">Run query <kbd>Ctrl ↵</kbd></button>
+          </div>
+        </div>
+
+        <div class="pg-out" id="pgOut" hidden>
+          <div class="pg-chart" id="pgChart"></div>
+          <div class="pg-table-wrap"><table class="pg-table" id="pgTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES as a pipeline -->
+  <section class="services wrap" id="services" aria-labelledby="svcTitle">
+    <div class="sec-head">
+      <h2 id="svcTitle" class="h2">How I work, from source to decision</h2>
+      <p class="sec-sub">Hire me for one stage or the whole line.</p>
+    </div>
+    <ol class="pipe">
+      <li class="stage">
+        <span class="st-n">1</span>
+        <h3>Connect</h3>
+        <p>Shopify, POS, Meta, Google Ads, GA4, CRMs: pulled into one automated pipeline.</p>
+        <p class="st-tags">ETL, APIs, Python</p>
+      </li>
+      <li class="stage">
+        <span class="st-n">2</span>
+        <h3>Model</h3>
+        <p>Star schemas and a warehouse in BigQuery or PostgreSQL, with KPIs defined once and trusted everywhere.</p>
+        <p class="st-tags">SQL, BigQuery, data modelling</p>
+      </li>
+      <li class="stage">
+        <span class="st-n">3</span>
+        <h3>Visualise</h3>
+        <p>Dashboards in Looker Studio, Power BI or Tableau, built around the decisions they need to support.</p>
+        <p class="st-tags">Dashboards, cohorts, attribution</p>
+      </li>
+      <li class="stage">
+        <span class="st-n">4</span>
+        <h3>Automate</h3>
+        <p>Scheduled reports, anomaly alerts and AI briefings that land in your inbox before your coffee does.</p>
+        <p class="st-tags">Alerts, AI insights, QA</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience wrap" id="experience" aria-labelledby="expTitle">
+    <div class="sec-head">
+      <h2 id="expTitle" class="h2">Experience</h2>
+    </div>
+    <ol class="tl">
+      <li><span class="tl-when">2025</span><div><h3>BI architect, specialty coffee brand</h3><p>New York, remote. Unified Shopify, Square, Skio, Klaviyo and GA4 for 14 locations.</p></div></li>
+      <li><span class="tl-when">2025</span><div><h3>Marketing analytics lead, Best Fitness via TAG Digital</h3><p>USA, remote. 61-gym performance suite across Google, Meta, TikTok, GA4 and memberships.</p></div></li>
+      <li><span class="tl-when">2025</span><div><h3>BI intern, LabSoft / 2M-Advisory</h3><p>Tunis. Power BI HR dashboards, Jenkins and Docker CI/CD.</p></div></li>
+      <li><span class="tl-when">2024</span><div><h3>BI developer, Airbus Atlantic</h3><p>Tunis. OpsConnect claims platform with real-time dashboards and Python anomaly detection.</p></div></li>
+      <li><span class="tl-when">2022–now</span><div><h3>Freelance data &amp; BI engineer</h3><p>Remote. End-to-end delivery across fitness, F&amp;B, e-commerce, HR and aerospace.</p></div></li>
+      <li><span class="tl-when">2022–now</span><div><h3>Engineering degree, Data &amp; BI</h3><p>ESPRIT, Tunis. Plus Google Data Analytics Certificate.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="ctTitle">
+    <div class="wrap">
+      <h2 id="ctTitle" class="h2 ct-title">Got data nobody trusts yet?</h2>
+      <a class="ct-mail" href="mailto:yasserchniti1@gmail.com">yasserchniti1@gmail.com</a>
+      <div class="ct-actions">
+        <button class="btn btn-solid" id="copyMail" type="button">Copy email</button>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/yasser-chniti" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="tel:+21655513433">+216 55 513 433</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>© <span id="yr">2026</span> Yasser Chniti</span>
+  <span>Built by hand. The database in the playground runs on your machine, not mine.</span>
+</footer>
+
+<!-- Command palette -->
+<div class="kbar" id="kbar" role="dialog" aria-modal="true" aria-label="Search or run SQL" hidden>
+  <div class="kbar-box">
+    <input id="kbarInput" type="text" placeholder="Jump to a section, or type SQL starting with SELECT" autocomplete="off" spellcheck="false">
+    <ul id="kbarList" role="listbox"></ul>
+    <p class="kbar-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> open <kbd>esc</kbd> close</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/echarts.min.js" defer></script>
+<script src="js/app.js" defer></script>
+<script type="module" src="js/playground.js"></script>
+</body>
+</html>
