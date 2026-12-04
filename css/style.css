@@ -316,3 +316,53 @@ kbd{font-family:var(--code);font-size:.7em;padding:1px 6px;border:1px solid curr
   .hero-copy>*,.console,.reveal{opacity:1;transform:none}
   .th-scan{display:none}
 }
+
+/* ===== Banking case: NDA-safe illustrations ===== */
+.bv-screen{position:relative;border-radius:var(--r-l);border:1px solid var(--line-2);background:linear-gradient(180deg,#161618,#0F0F11);padding:clamp(18px,3vw,36px) clamp(16px,3vw,36px) 64px;min-height:420px;box-shadow:0 50px 120px -50px rgba(0,0,0,1),0 0 80px -30px rgba(200,164,93,.2)}
+.bv-panel[hidden]{display:none}
+.bv-panel.on{animation:swap .5s var(--ease)}
+.bv-cap{margin:0 0 26px;color:var(--muted);max-width:68ch}
+.bv-badge{left:clamp(16px,3vw,36px);bottom:18px}
+.p2{border:1px solid var(--line-2);border-radius:var(--r-m);padding:12px 14px;background:var(--ink-2);display:flex;flex-direction:column;gap:3px}
+.p2 b{font-weight:600;font-size:.92rem}
+.p2 span{font-size:.84rem;color:var(--muted);line-height:1.4}
+.pipe2{display:grid;gap:12px}
+.p2-pre{flex-direction:row;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-style:dashed;background:transparent}
+.p2-main{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:0}
+.p2-step{border-color:rgba(200,164,93,.45)}
+.p2-step b{color:var(--gold-2)}
+.p2-ar{align-self:center;height:1px;background:var(--gold);position:relative;margin:0 4px}
+.p2-ar::after{content:'';position:absolute;right:-1px;top:-3px;border-left:6px solid var(--gold);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.p2-branch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.p2-ok{border-color:rgba(127,209,166,.35)}.p2-ok b{color:#7FD1A6}
+.p2-err{border-color:rgba(240,160,142,.35)}.p2-err b{color:#F0A08E}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:center}
+.dm>div{border-radius:var(--r-m);padding:14px;text-align:center;font-size:.92rem}
+.dm-f{border:1px solid rgba(200,164,93,.5);background:rgba(200,164,93,.08);color:var(--gold-2);font-family:var(--serif);font-size:1.25rem!important}
+.dm-d{border:1px solid var(--line-2);background:var(--ink-3)}
+.dm-core{border-color:var(--gold)!important;box-shadow:0 0 40px -12px rgba(200,164,93,.6);font-weight:600}
+.dm-s{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:4px!important}
+.dm-s span{font-size:.8rem;padding:4px 10px;border:1px dashed var(--line-2);border-radius:999px;color:var(--muted)}
+.dm-marts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:22px;color:var(--muted);font-size:.9rem}
+.dm-marts b{font-weight:500;color:var(--ivory);padding:4px 12px;border:1px solid var(--line-2);border-radius:999px}
+.ml{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:22px}
+.ml-card{border:1px solid var(--line-2);border-radius:var(--r-m);padding:18px;background:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+.ml-card b{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--gold-2)}
+.ml-card span{color:#CFC8BD;font-size:.92rem}
+.ai-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ai-flow span{font-size:.86rem;padding:8px 12px;border:1px solid var(--line-2);border-radius:var(--r-s);background:var(--ink-2)}
+.ai-flow i{width:18px;height:1px;background:var(--gold);position:relative}
+.ai-flow i::after{content:'';position:absolute;right:-1px;top:-3px;border-left:6px solid var(--gold);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.ai-llm{border-color:rgba(200,164,93,.55)!important;color:var(--gold-2)}
+.ai-ans{background:var(--ivory)!important;color:var(--black);font-weight:600}
+@media (max-width:760px){
+  .p2-main{grid-template-columns:minmax(0,1fr);gap:8px}
+  .p2-ar{width:1px;height:14px;justify-self:center;margin:0;background:var(--gold)}
+  .p2-ar::after{right:-3px;top:auto;bottom:-1px;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:6px solid var(--gold);border-bottom:0}
+  .p2-branch,.ml{grid-template-columns:minmax(0,1fr)}
+  .dm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dm-s{display:none!important}
+  .dm-core{grid-column:1/-1;order:-1}
+  .bv-badge{display:block;position:static;margin-top:20px}
+  .bv-screen{padding-bottom:20px}
+}
