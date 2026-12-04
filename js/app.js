@@ -25,7 +25,7 @@
 
   /* Reveal: one entrance per block */
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.head, .case-head, .case-grid, .theater, .flow, .stage-panel, .svc-list, .ind-grid, .book-grid, .contact, .nda, .industries .h2').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
+  $$('.head, .case-head, .case-grid, .theater, .bankviz, .flow, .stage-panel, .svc-list, .ind-grid, .book-grid, .contact, .nda, .industries .h2').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
 
   /* ===== Hero console: a dashboard that builds itself ===== */
   function heroConsole() {
@@ -291,6 +291,15 @@
     renderDays(); summary();
     document.addEventListener('langchange', () => { renderDays(); summary(); });
   }
+
+  /* Banking case tabs */
+  (() => {
+    const tabs = $$('[data-bv]'), panels = $$('[data-bvp]');
+    tabs.forEach(b => b.addEventListener('click', () => {
+      tabs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+      panels.forEach(p => { const on = p.dataset.bvp === b.dataset.bv; p.hidden = !on; p.classList.toggle('on', on); });
+    }));
+  })();
 
   /* Copy email */
   $('#copyMail').addEventListener('click', async () => {
