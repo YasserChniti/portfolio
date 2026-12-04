@@ -42,12 +42,17 @@ ORDER BY table_name;`
 const SEED = `
 SELECT setseed(0.42);
 CREATE TABLE orders AS
-SELECT i + 1 AS order_id,
-  (DATE '2025-01-01' + CAST(floor(pow(r1, 0.92) * 365) AS INTEGER)) AS order_date,
-  'Shop ' || lpad(CAST(1 + floor(pow(r2, 1.25) * 12) AS VARCHAR), 2, '0') AS shop,
-  CASE WHEN r3 < 0.62 THEN 'In-store' WHEN r3 < 0.88 THEN 'Online' ELSE 'Subscription' END AS channel,
-  round(CASE WHEN r3 < 0.62 THEN 4.5 + r5 * 9 WHEN r3 < 0.88 THEN 18 + r5 * 46 ELSE 22 + r5 * 14 END, 2)::DOUBLE AS amount
-FROM (SELECT i, random() r1, random() r2, random() r3, random() r5 FROM range(60000) t(i));
+SELECT row_number() OVER () AS order_id, order_date, shop, channel, amount FROM (
+  SELECT d AS order_date,
+    'Shop ' || lpad(CAST(CAST(1 + floor(pow(r2, 1.6) * 12) AS INTEGER) AS VARCHAR), 2, '0') AS shop,
+    CASE WHEN r3 < 0.62 THEN 'In-store' WHEN r3 < 0.88 THEN 'Online' ELSE 'Subscription' END AS channel,
+    round(CASE WHEN r3 < 0.62 THEN 4.5 + r5 * 9 WHEN r3 < 0.88 THEN 18 + r5 * 46 ELSE 22 + r5 * 14 END, 2)::DOUBLE AS amount,
+    [0.80, 0.86, 0.92, 0.95, 1.12, 1.45, 1.30][CAST(isodow(d) AS INTEGER)]
+      * (1 + 0.45 * greatest(0, month(d) - 9) / 3.0 - 0.12 * (month(d) IN (1, 2))::INTEGER) AS w,
+    r6
+  FROM (SELECT DATE '2025-01-01' + CAST(floor(random() * 365) AS INTEGER) AS d,
+               random() r2, random() r3, random() r5, random() r6 FROM range(110000))
+) WHERE r6 < w / 2.1;
 CREATE TABLE ad_results AS
 SELECT day, location, platform, round(spend, 2)::DOUBLE AS spend, leads,
        CAST(floor(leads * (0.45 + random() * 0.16) + random()) AS INTEGER) AS members
@@ -57,7 +62,7 @@ FROM (
          CAST(floor(s / (cpl * (0.7 + random() * 0.6)) + random()) AS INTEGER) AS leads
   FROM (SELECT d, g, p, cpl, CAST(sp AS DOUBLE) * (0.6 + random() * 0.8) AS s
         FROM range(90) a(d), range(1, 25) b(g),
-             (VALUES ('Google', 5.1, 16.0), ('Meta', 3.8, 19.0), ('TikTok', 1.3, 27.0)) c(p, sp, cpl))
+             (VALUES ('Google', 52.0, 16.0), ('Meta', 38.0, 19.0), ('TikTok', 16.0, 27.0)) c(p, sp, cpl))
 );
 `;
 
@@ -91,10 +96,11 @@ function plain(v, type) {
   if (typeof v === 'bigint') return Number(v);
   if (/^Date|Timestamp/.test(type)) { const d = new Date(Number(v)); return isNaN(d) ? String(v) : d.toISOString().slice(0, 10); }
   if (typeof v === 'object') { const n = Number(String(v)); return isNaN(n) ? String(v) : n; }
+  if (typeof v === 'number' && !isFinite(v)) return null;
   return v;
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmt = v => v === null ? 'NULL' : typeof v === 'number' ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(v);
+const fmt = (v, dec) => v === null ? '—' : typeof v === 'number' ? v.toLocaleString('en-US', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: 2 }) : String(v);
 
 async function run(q) {
   q = (q ?? sqlEl.value).trim();
@@ -117,14 +123,15 @@ async function run(q) {
 function render(f, rows) {
   out.hidden = false;
   const MAX = 500;
+  const dec = f.map((_, i) => rows.some(r => typeof r[i] === 'number' && !Number.isInteger(r[i])));
   tableEl.innerHTML = '<thead><tr>' + f.map(x => `<th>${esc(x.name)}</th>`).join('') + '</tr></thead><tbody>' +
-    rows.slice(0, MAX).map(r => '<tr>' + r.map(v => `<td class="${typeof v === 'number' ? 'num' : ''}">${esc(fmt(v))}</td>`).join('') + '</tr>').join('') +
+    rows.slice(0, MAX).map(r => '<tr>' + r.map((v, i) => `<td class="${typeof v === 'number' || (v === null && dec[i]) ? 'num' : ''}">${esc(fmt(v, dec[i]))}</td>`).join('') + '</tr>').join('') +
     (rows.length > MAX ? `<tr><td colspan="${f.length}">${T().more(MAX, rows.length)}</td></tr>` : '') + '</tbody>';
   draw(f, rows);
 }
 
 function draw(f, rows) {
-  const C = window.ycTheme, isNum = i => rows.length && rows.every(r => r[i] === null || typeof r[i] === 'number');
+  const C = window.ycTheme, isNum = i => rows.length && rows.some(r => typeof r[i] === 'number') && rows.every(r => r[i] === null || typeof r[i] === 'number');
   const nums = f.map((_, i) => i).filter(isNum), cats = f.map((_, i) => i).filter(i => !isNum(i));
   let opt = null;
   if (window.echarts && C && rows.length > 1 && rows.length <= 400 && nums.length && cats.length) {
