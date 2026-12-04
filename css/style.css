@@ -1,5 +1,6 @@
 /* ===== Tokens ===== */
 :root{
+  color-scheme:dark;
   --black:#0B0B0C; --ink-2:#121214; --ink-3:#19191C; --ink-4:#222226;
   --line:rgba(242,236,226,.09); --line-2:rgba(242,236,226,.16);
   --ivory:#F2ECE2; --muted:#8F8A82; --dim:#5E5A55;
@@ -200,11 +201,12 @@ kbd{font-family:var(--code);font-size:.7em;padding:1px 6px;border:1px solid curr
 .pg-status{font-size:.85rem;color:var(--muted)}
 .pg-status.ok{color:#7FD1A6}.pg-status.err{color:#F0A08E}
 .pg-out{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.pg-out[hidden]{display:none}
 .pg-out.no-chart{grid-template-columns:minmax(0,1fr)}
 .pg-out.no-chart .pg-chart{display:none}
 .pg-chart,.pg-table-wrap{background:var(--black);border:1px solid var(--line);border-radius:var(--r-m)}
 .pg-chart{min-height:330px}
-.pg-table-wrap{max-height:330px;overflow:auto}
+.pg-table-wrap{max-height:330px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(242,236,226,.2) transparent}
 .pg-table{width:100%;border-collapse:collapse;font-family:var(--code);font-size:.8rem}
 .pg-table th{position:sticky;top:0;background:var(--ink-3);text-align:left;font-weight:500;color:var(--gold-2);padding:9px 12px;white-space:nowrap}
 .pg-table td{padding:7px 12px;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
