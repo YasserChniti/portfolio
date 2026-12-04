@@ -116,6 +116,93 @@
     <p class="sub" data-i18n="work.sub">Client names, people and locations are blurred. Everything else is the live work as delivered.</p>
   </div>
 
+  <!-- Case: banking (under NDA: no client data shown) -->
+  <article class="case wrap" id="caseBank">
+    <header class="case-head">
+      <p class="case-tag"><span data-i18n="caseC.tag">Retail bank · end-to-end system</span><span class="conf" data-i18n="ndaLbl">Under NDA</span></p>
+      <h3 class="h3" data-i18n="caseC.title">A decision-support platform: from core banking data to churn prediction.</h3>
+    </header>
+    <div class="case-grid">
+      <div class="case-col">
+        <h4 data-i18n="lbl.problem">The problem</h4>
+        <p data-i18n="caseC.problem">The bank's data was spread across several systems and reports were built by hand in spreadsheets: slow, static and error-prone. Managers had no up-to-date view of their agencies, sales or loans, and no way to see which clients were about to leave.</p>
+        <h4 data-i18n="lbl.value2">What was delivered</h4>
+        <dl class="proof">
+          <div><dt data-i18n="caseC.v1">dashboards for 4 decision-maker roles</dt><dd>5</dd></div>
+          <div><dt data-i18n="caseC.v2">ML models: churn &amp; anomalies</dt><dd>2</dd></div>
+          <div><dt data-i18n="caseC.v3">AI assistant grounded in platform data</dt><dd>1</dd></div>
+        </dl>
+      </div>
+      <div class="case-col">
+        <h4 data-i18n="lbl.arch">The architecture</h4>
+        <div class="mini-arch">
+          <div class="ma-col"><span data-i18n="caseC.s1">Core banking exports</span><span data-i18n="caseC.s2">Reference data</span></div>
+          <div class="ma-arrow" aria-hidden="true"></div>
+          <div class="ma-col ma-mid"><span data-i18n="caseC.a2">Audited ETL pipelines</span><span data-i18n="caseC.a3">Central warehouse + 3 data marts</span></div>
+          <div class="ma-arrow" aria-hidden="true"></div>
+          <div class="ma-col ma-end"><span data-i18n="caseC.a4">Qlik Sense dashboards</span><span data-i18n="caseC.a5">Churn &amp; anomaly models</span><span data-i18n="caseC.a6">Web platform + AI assistant</span></div>
+        </div>
+        <h4 data-i18n="lbl.stack">Technologies</h4>
+        <p class="stack">Talend · SQL Server · Qlik Sense · Python · scikit-learn · FastAPI · Angular · Gemini API</p>
+      </div>
+    </div>
+
+    <div class="bankviz">
+      <div class="th-tabs" role="tablist" aria-label="System views">
+        <button role="tab" class="on" aria-selected="true" data-bv="0" data-i18n="bv.t0">Pipeline</button><button role="tab" aria-selected="false" data-bv="1" data-i18n="bv.t1">Data model</button><button role="tab" aria-selected="false" data-bv="2" data-i18n="bv.t2">Intelligence layer</button>
+      </div>
+      <div class="bv-screen">
+        <!-- Pipeline -->
+        <div class="bv-panel on" data-bvp="0">
+          <p class="bv-cap" data-i18n="bv.c0">Every ETL job follows the same audited pattern, so each load is traceable and every failure is caught.</p>
+          <div class="pipe2">
+            <div class="p2 p2-pre"><b data-i18n="bv.pre">Before</b><span data-i18n="bv.pre1">Start audit · open connections · start timer</span></div>
+            <div class="p2-main">
+              <div class="p2 p2-step"><b data-i18n="bv.ex">Extract</b><span data-i18n="bv.ex1">Raw exports into staging</span></div>
+              <i class="p2-ar" aria-hidden="true"></i>
+              <div class="p2 p2-step"><b data-i18n="bv.cl">Clean</b><span data-i18n="bv.cl1">Types, duplicates, missing values</span></div>
+              <i class="p2-ar" aria-hidden="true"></i>
+              <div class="p2 p2-step"><b data-i18n="bv.lo">Load</b><span data-i18n="bv.lo1">Dimensions first, then facts via key lookups</span></div>
+            </div>
+            <div class="p2-branch">
+              <div class="p2 p2-ok"><b data-i18n="bv.ok">On success</b><span data-i18n="bv.ok1">Rows read, inserted, updated, duration and batch ID logged</span></div>
+              <div class="p2 p2-err"><b data-i18n="bv.er">On failure</b><span data-i18n="bv.er1">Error captured, written to an error table and a log file</span></div>
+            </div>
+            <div class="p2 p2-pre"><b data-i18n="bv.post">After</b><span data-i18n="bv.post1">Close connections · stop timer</span></div>
+          </div>
+        </div>
+        <!-- Data model -->
+        <div class="bv-panel" data-bvp="1" hidden>
+          <p class="bv-cap" data-i18n="bv.c1">Top-down (Inmon) warehouse: a constellation of 4 fact tables sharing conformed dimensions, feeding 3 data marts.</p>
+          <div class="dm">
+            <div class="dm-f" data-i18n="bv.f1">Subscriptions</div>
+            <div class="dm-d dm-shared" data-i18n="bv.d1">Date</div>
+            <div class="dm-f" data-i18n="bv.f2">Loans</div>
+            <div class="dm-s"><span data-i18n="bv.d4">Account</span><span data-i18n="bv.d5">Product</span><span data-i18n="bv.d6">Pack</span></div>
+            <div class="dm-d dm-shared dm-core" data-i18n="bv.d2">Client</div>
+            <div class="dm-s"><span data-i18n="bv.d7">Loan type</span><span data-i18n="bv.d8">Relationship manager</span><span data-i18n="bv.d9">Bank</span></div>
+            <div class="dm-f" data-i18n="bv.f3">Bills of exchange</div>
+            <div class="dm-d dm-shared" data-i18n="bv.d3">Agency</div>
+            <div class="dm-f" data-i18n="bv.f4">Client relationships</div>
+          </div>
+          <div class="dm-marts"><span data-i18n="bv.m0">Data marts:</span><b data-i18n="bv.f1">Subscriptions</b><b data-i18n="bv.m2">Clients</b><b data-i18n="bv.m3">Performance</b></div>
+        </div>
+        <!-- Intelligence -->
+        <div class="bv-panel" data-bvp="2" hidden>
+          <p class="bv-cap" data-i18n="bv.c2">Two models trained on the warehouse, and an assistant that answers from real platform data, never from guesses.</p>
+          <div class="ml">
+            <div class="ml-card"><b data-i18n="bv.ml1">Churn prediction</b><span data-i18n="bv.ml1d">Gradient boosting, benchmarked against a logistic regression baseline and explained by feature importance. Clients ranked by risk so advisers call the right people first.</span></div>
+            <div class="ml-card"><b data-i18n="bv.ml2">Anomaly detection</b><span data-i18n="bv.ml2d">Isolation forest that flags unusual client profiles for analyst review. Unsupervised, so it needs no labelled data.</span></div>
+          </div>
+          <div class="ai-flow">
+            <span data-i18n="bv.ai1">Question</span><i aria-hidden="true"></i><span>Angular</span><i aria-hidden="true"></i><span>FastAPI</span><i aria-hidden="true"></i><span class="ai-llm" data-i18n="bv.ai4">Gemini + platform data + client lookup</span><i aria-hidden="true"></i><span class="ai-ans" data-i18n="bv.ai5">Answer, or a clear error</span>
+          </div>
+        </div>
+        <span class="th-badge bv-badge" data-i18n="bv.badge">Illustration · no client data · walkthrough on a call</span>
+      </div>
+    </div>
+  </article>
+
   <!-- Case: retail -->
   <article class="case wrap" id="caseRetail">
     <header class="case-head">
