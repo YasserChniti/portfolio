@@ -366,3 +366,8 @@ kbd{font-family:var(--code);font-size:.7em;padding:1px 6px;border:1px solid curr
   .bv-badge{display:block;position:static;margin-top:20px}
   .bv-screen{padding-bottom:20px}
 }
+
+.bank-theater{margin-top:28px}
+.bank-theater .th-viewport{height:auto;max-height:clamp(380px,62vh,640px);background:#fff}
+
+.proof-note{margin:18px 0 0!important;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(200,164,93,.07);border-radius:0 var(--r-s) var(--r-s) 0;color:var(--ivory)!important;font-size:.95rem}
