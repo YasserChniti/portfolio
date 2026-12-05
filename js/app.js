@@ -16,16 +16,17 @@
 
   /* Nav */
   const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  const fixedSolid = nav.classList.contains('solid');
+  const onScroll = () => { if (!fixedSolid) nav.classList.toggle('solid', scrollY > 40); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const links = $$('.nav-links a');
   const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['system', 'work', 'playground', 'services'].forEach(id => so.observe(document.getElementById(id)));
+  ['system', 'work', 'playground', 'services'].forEach(id => { const el = document.getElementById(id); if (el && links.some(a => a.getAttribute('href') === '#' + id)) so.observe(el); });
   $('#yr').textContent = new Date().getFullYear();
 
   /* Reveal: one entrance per block */
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.head, .case-head, .case-grid, .theater, .bankviz, .flow, .stage-panel, .svc-list, .ind-grid, .book-grid, .contact, .nda, .industries .h2').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
+  $$('.sc-card, .work-head, .wp-hero > *, .chapter, .next-case, .cp-cta, .impact, .head, .case-head, .case-grid, .theater, .bankviz, .flow, .stage-panel, .svc-list, .ind-grid, .book-grid, .contact, .nda, .industries .h2').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
 
   /* ===== Hero console: a dashboard that builds itself ===== */
   function heroConsole() {
@@ -184,7 +185,7 @@
           const pre = new Image(); pre.src = src(p % n + 1);
         });
         if (user) pauseUntil = performance.now() + 9000;
-        const on = tabs.find(b => +b.dataset.p === p); on && on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        const on = tabs.find(b => +b.dataset.p === p); if (on) { const bar = on.parentElement; bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); }
       }
       tabs.forEach(b => b.addEventListener('click', () => go(+b.dataset.p, true)));
       ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => vp.addEventListener(ev, () => { pauseUntil = performance.now() + 9000; }, { passive: true }));
@@ -302,14 +303,53 @@
   })();
 
   /* Copy email */
-  $('#copyMail').addEventListener('click', async () => {
+  $('#copyMail') && $('#copyMail').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('contact.yasserchniti@gmail.com'); toast(t().copied); } catch { toast('contact.yasserchniti@gmail.com'); }
   });
 
+  /* Project cards: screen pans down on hover (and on its own on touch screens) */
+  (() => {
+    const cards = $$('.sc-card'); if (!cards.length) return;
+    const size = () => $$('.sc-screen').forEach(sc => sc.style.setProperty('--sc-h', sc.clientHeight + 'px'));
+    size(); addEventListener('resize', size);
+    if (matchMedia('(hover: none)').matches && !reduced) {
+      const po = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pan', e.isIntersecting)), { threshold: .6 });
+      cards.forEach(c => po.observe(c));
+    }
+  })();
+
+  /* Case hero screen: pan distance */
+  (() => {
+    const sc = $('.cp-screen'); if (!sc) return;
+    const set = () => sc.style.setProperty('--cp-h', sc.clientHeight + 'px');
+    set(); addEventListener('resize', set);
+  })();
+
+  /* Work page filters */
+  (() => {
+    const btns = $$('[data-filter]'); if (!btns.length) return;
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      $$('.wp-list .sc-card').forEach(c => { c.hidden = !(b.dataset.filter === 'all' || c.dataset.sector === b.dataset.filter); });
+    }));
+  })();
+
+  /* Case pages: reading progress + chapter highlight */
+  (() => {
+    const bar = $('#readBar'); if (!bar) return;
+    const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener('scroll', upd, { passive: true }); upd();
+    const ch = $$('.chapters a');
+    const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ch.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+    $$('.chapter').forEach(s => co.observe(s));
+  })();
+
   /* Boot */
-  const startConsole = heroConsole();
-  const ready = () => { startConsole(); systemFlow(); };
-  if (window.echarts) ready(); else addEventListener('load', ready);
+  if ($('#console')) {
+    const startConsole = heroConsole();
+    const ready = () => { startConsole(); systemFlow(); };
+    if (window.echarts) ready(); else addEventListener('load', ready);
+  }
   theaters();
-  booking();
+  if ($('#booker')) booking();
 })();

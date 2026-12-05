@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking decision-support platform · Yasser Chniti</title>
+<meta name="description" content="The bank's data was spread across several systems and reports were built by hand in spreadsheets: slow, static and error-prone. Managers had no up-to-date ">
+<meta property="og:title" content="Yasser Chniti · Data Intelligence Systems">
+<meta property="og:description" content="From raw data to decisions. Pipelines, warehouses, metrics and dashboards, built end to end.">
+<meta property="og:image" content="assets/yasser.jpg">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip2">Skip to content</a>
+
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="Yasser Chniti, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="9.5" y="22" width="4.5" height="9" rx="1" fill="currentColor" opacity=".45"/><rect x="17.75" y="15" width="4.5" height="16" rx="1" fill="currentColor" opacity=".7"/><rect x="26" y="9" width="4.5" height="22" rx="1" fill="currentColor"/></svg>
+    <span>Yasser Chniti</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="index.html#system" data-i18n="nav.system">The system</a></li>
+      <li><a href="work.html" data-i18n="nav.work" class="active" aria-current="page">Work</a></li>
+      <li><a href="index.html#playground" data-i18n="nav.play">Query it</a></li>
+      <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn btn-gold btn-sm" href="index.html#book" data-i18n="cta.book">Book a call</a>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+
+<main id="main" class="case-page" data-case="bank">
+<section class="cp-hero wrap">
+  <div class="cp-text">
+  <a class="back" href="work.html"><i aria-hidden="true">←</i> <span data-i18n="cp.back">All projects</span></a>
+  <p class="case-tag"><span data-i18n="caseC.tag">Retail bank · end-to-end system</span><span class="conf" data-i18n="ndaLbl">Under NDA</span></p>
+  <h1 class="display cp-title" data-i18n="caseC.title">A decision-support platform: from core banking data to churn prediction.</h1>
+  <dl class="proof cp-proof">
+          <div><dt data-i18n="caseC.v1">dashboards for 4 decision-maker roles</dt><dd>5</dd></div>
+          <div><dt data-i18n="caseC.v2">clients scored for churn risk</dt><dd>16,033</dd></div>
+          <div><dt data-i18n="caseC.v3">unusual profiles flagged for review</dt><dd>802</dd></div>
+        </dl>
+  <p class="proof-note" data-i18n="caseC.note">The churn model makes retention calls 3.4× more effective than random targeting and catches 54% of the clients who leave.</p>
+</div>
+  <div class="cp-visual" aria-hidden="true"><div class="cp-screen"><img src="assets/covers/banking.jpg" alt="" decoding="async"></div></div>
+</section>
+
+<nav class="chapters" aria-label="Chapters">
+  <div class="wrap"><ol>
+    <li><a href="#ch1"><span>01</span> <b data-i18n="ch.1">The challenge</b></a></li>
+    <li><a href="#ch2"><span>02</span> <b data-i18n="ch.2">The system</b></a></li>
+    <li><a href="#ch3"><span>03</span> <b data-i18n="ch.3">Inside the work</b></a></li>
+    <li><a href="#ch4"><span>04</span> <b data-i18n="ch.4">Built with</b></a></li>
+  </ol></div>
+</nav>
+
+<section class="chapter wrap" id="ch1">
+  <p class="ch-n">01</p><h2 class="h2" data-i18n="ch.1">The challenge</h2>
+  <p class="cp-lede" data-i18n="caseC.problem">The bank's data was spread across several systems and reports were built by hand in spreadsheets: slow, static and error-prone. Managers had no up-to-date view of their agencies, sales or loans, and no way to see which clients were about to leave.</p>
+</section>
+
+<section class="chapter wrap" id="ch2">
+  <p class="ch-n">02</p><h2 class="h2" data-i18n="ch.2">The system</h2>
+  <div class="cp-arch"><div class="mini-arch">
+          <div class="ma-col"><span data-i18n="caseC.s1">Core banking exports</span><span data-i18n="caseC.s2">Reference data</span></div>
+          <div class="ma-arrow" aria-hidden="true"></div>
+          <div class="ma-col ma-mid"><span data-i18n="caseC.a2">Audited ETL pipelines</span><span data-i18n="caseC.a3">Central warehouse + 3 data marts</span></div>
+          <div class="ma-arrow" aria-hidden="true"></div>
+          <div class="ma-col ma-end"><span data-i18n="caseC.a4">Qlik Sense dashboards</span><span data-i18n="caseC.a5">Churn &amp; anomaly models</span><span data-i18n="caseC.a6">Web platform + AI assistant</span></div>
+        </div></div>
+  <div class="bankviz">
+      <div class="th-tabs" role="tablist" aria-label="System views">
+        <button role="tab" class="on" aria-selected="true" data-bv="0" data-i18n="bv.t0">Pipeline</button><button role="tab" aria-selected="false" data-bv="1" data-i18n="bv.t1">Data model</button><button role="tab" aria-selected="false" data-bv="2" data-i18n="bv.t2">Intelligence layer</button>
+      </div>
+      <div class="bv-screen">
+        <!-- Pipeline -->
+        <div class="bv-panel on" data-bvp="0">
+          <p class="bv-cap" data-i18n="bv.c0">Every ETL job follows the same audited pattern, so each load is traceable and every failure is caught.</p>
+          <div class="pipe2">
+            <div class="p2 p2-pre"><b data-i18n="bv.pre">Before</b><span data-i18n="bv.pre1">Start audit · open connections · start timer</span></div>
+            <div class="p2-main">
+              <div class="p2 p2-step"><b data-i18n="bv.ex">Extract</b><span data-i18n="bv.ex1">Raw exports into staging</span></div>
+              <i class="p2-ar" aria-hidden="true"></i>
+              <div class="p2 p2-step"><b data-i18n="bv.cl">Clean</b><span data-i18n="bv.cl1">Types, duplicates, missing values</span></div>
+              <i class="p2-ar" aria-hidden="true"></i>
+              <div class="p2 p2-step"><b data-i18n="bv.lo">Load</b><span data-i18n="bv.lo1">Dimensions first, then facts via key lookups</span></div>
+            </div>
+            <div class="p2-branch">
+              <div class="p2 p2-ok"><b data-i18n="bv.ok">On success</b><span data-i18n="bv.ok1">Rows read, inserted, updated, duration and batch ID logged</span></div>
+              <div class="p2 p2-err"><b data-i18n="bv.er">On failure</b><span data-i18n="bv.er1">Error captured, written to an error table and a log file</span></div>
+            </div>
+            <div class="p2 p2-pre"><b data-i18n="bv.post">After</b><span data-i18n="bv.post1">Close connections · stop timer</span></div>
+          </div>
+        </div>
+        <!-- Data model -->
+        <div class="bv-panel" data-bvp="1" hidden>
+          <p class="bv-cap" data-i18n="bv.c1">Top-down (Inmon) warehouse: a constellation of 4 fact tables sharing conformed dimensions, feeding 3 data marts.</p>
+          <div class="dm">
+            <div class="dm-f" data-i18n="bv.f1">Subscriptions</div>
+            <div class="dm-d dm-shared" data-i18n="bv.d1">Date</div>
+            <div class="dm-f" data-i18n="bv.f2">Loans</div>
+            <div class="dm-s"><span data-i18n="bv.d4">Account</span><span data-i18n="bv.d5">Product</span><span data-i18n="bv.d6">Pack</span></div>
+            <div class="dm-d dm-shared dm-core" data-i18n="bv.d2">Client</div>
+            <div class="dm-s"><span data-i18n="bv.d7">Loan type</span><span data-i18n="bv.d8">Relationship manager</span><span data-i18n="bv.d9">Bank</span></div>
+            <div class="dm-f" data-i18n="bv.f3">Bills of exchange</div>
+            <div class="dm-d dm-shared" data-i18n="bv.d3">Agency</div>
+            <div class="dm-f" data-i18n="bv.f4">Client relationships</div>
+          </div>
+          <div class="dm-marts"><span data-i18n="bv.m0">Data marts:</span><b data-i18n="bv.f1">Subscriptions</b><b data-i18n="bv.m2">Clients</b><b data-i18n="bv.m3">Performance</b></div>
+        </div>
+        <!-- Intelligence -->
+        <div class="bv-panel" data-bvp="2" hidden>
+          <p class="bv-cap" data-i18n="bv.c2">Two models trained on the warehouse, and an assistant that answers from real platform data, never from guesses.</p>
+          <div class="ml">
+            <div class="ml-card"><b data-i18n="bv.ml1">Churn prediction</b><span data-i18n="bv.ml1d">Gradient boosting, benchmarked against a logistic regression baseline and explained by feature importance. Clients ranked by risk so advisers call the right people first.</span></div>
+            <div class="ml-card"><b data-i18n="bv.ml2">Anomaly detection</b><span data-i18n="bv.ml2d">Isolation forest that flags unusual client profiles for analyst review. Unsupervised, so it needs no labelled data.</span></div>
+          </div>
+          <div class="ai-flow">
+            <span data-i18n="bv.ai1">Question</span><i aria-hidden="true"></i><span>Angular</span><i aria-hidden="true"></i><span>FastAPI</span><i aria-hidden="true"></i><span class="ai-llm" data-i18n="bv.ai4">Gemini + platform data + client lookup</span><i aria-hidden="true"></i><span class="ai-ans" data-i18n="bv.ai5">Answer, or a clear error</span>
+          </div>
+        </div>
+        <span class="th-badge bv-badge" data-i18n="bv.badge">Illustration · no client data · walkthrough on a call</span>
+      </div>
+    </div>
+</section>
+
+<section class="chapter wrap" id="ch3">
+  <p class="ch-n">03</p><h2 class="h2" data-i18n="ch.3">Inside the work</h2>
+  <p class="sub" data-i18n="ch.3s">The real screens, as delivered. They play on their own; pick a tab or scroll inside to explore.</p>
+  <div class="theater bank-theater" data-set="bank" data-pages="9">
+      <div class="th-tabs" role="tablist" aria-label="Dashboards">
+        <button role="tab" data-p="1" class="on" data-i18n="bk1">Clients</button><button role="tab" data-p="2" data-i18n="bk2">Agencies</button><button role="tab" data-p="3" data-i18n="bk3">Risk</button><button role="tab" data-p="4" data-i18n="bk4">Churn model</button><button role="tab" data-p="5" data-i18n="bk5">Scored clients</button><button role="tab" data-p="6" data-i18n="bk6">Anomalies</button><button role="tab" data-p="7" data-i18n="bk7">AI assistant</button><button role="tab" data-p="8" data-i18n="bk8">Talend jobs</button><button role="tab" data-p="9" data-i18n="bk9">Architecture</button>
+      </div>
+      <div class="th-screen">
+        <div class="th-viewport" tabindex="0" aria-label="Dashboard, client identity hidden">
+          <img class="th-img" alt="Qlik Sense dashboard with client identity hidden" loading="lazy" decoding="async">
+        </div>
+        <div class="th-scan" aria-hidden="true"></div>
+        <button class="th-full" type="button" data-i18n="th.full">Open full screen</button>
+        <span class="th-badge" data-i18n="th.badge2">Real project screens · client identity hidden</span>
+      </div>
+    </div>
+</section>
+
+<section class="chapter wrap" id="ch4">
+  <p class="ch-n">04</p><h2 class="h2" data-i18n="ch.4">Built with</h2>
+  <ul class="chips"><li>Talend</li><li>SQL Server</li><li>Qlik Sense</li><li>Python</li><li>scikit-learn</li><li>FastAPI</li><li>Angular</li><li>Gemini API</li></ul>
+</section>
+
+<a class="next-case wrap" href="case-retail.html">
+  <span class="nx-label" data-i18n="cp.next">Next case</span>
+  <span class="nx-title" data-i18n="caseA.title">One view of revenue across every shop, channel and subscription.</span>
+  <span class="nx-media"><img src="assets/covers/retail.jpg" alt="" loading="lazy"></span>
+</a>
+
+<section class="cp-cta wrap">
+  <h2 class="h2" data-i18n="cp.cta">Want a system like these for your business?</h2>
+  <div class="actions"><a class="btn btn-gold" href="index.html#book" data-i18n="cta.book">Book a call</a><a class="btn btn-line" href="work.html" data-i18n="cp.back">All projects</a></div>
+</section>
+</main>
+<footer class="foot wrap">
+  <span>© <span id="yr">2026</span> Yasser Chniti</span>
+  <span data-i18n="foot">Data &amp; BI engineer · Tunis · working worldwide</span>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Report page" hidden>
+  <button class="lb-close" type="button" id="lbClose" data-i18n-aria="lb.close" aria-label="Close">✕</button>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/vendor/echarts.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
