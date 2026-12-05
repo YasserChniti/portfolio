@@ -13,6 +13,7 @@
   /* Toast */
   const toastEl = $('#toast'); let tt;
   function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 1800); }
+  window.ycToast = toast;
 
   /* Nav */
   const nav = $('#nav');
@@ -26,7 +27,7 @@
 
   /* Reveal: one entrance per block */
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.sc-card, .work-head, .wp-hero > *, .chapter, .next-case, .cp-cta, .impact, .head, .case-head, .case-grid, .theater, .bankviz, .flow, .stage-panel, .svc-list, .ind-grid, .book-grid, .contact, .nda, .industries .h2').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
+  $$('.labt-copy, .labt-card, .about2, .ctaband, .steps, .faq .svc-list, .nextsteps, .lw-grid, .sc-card, .work-head, .wp-hero > *, .chapter, .next-case, .cp-cta, .impact, .head, .case-head, .case-grid, .theater, .bankviz, .flow, .stage-panel, .svc-list, .ind-grid, .book-grid, .contact, .nda, .industries .h2').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
 
   /* ===== Hero console: a dashboard that builds itself ===== */
   function heroConsole() {
@@ -38,7 +39,7 @@
       prev.push(Math.round((19500 + i * 120) * wk * (.92 + r() * .16)));
     }
     const lab = Array.from({ length: days }, (_, i) => i + 1);
-    const chan = () => window.LANG === 'fr' ? ['Boutiques', 'En ligne', 'Abonnements', 'B2B'] : ['In-store', 'Online', 'Subscriptions', 'Wholesale'];
+    const chan = () => window.LANG === 'fr' ? ['Ventes directes', 'En ligne', 'Partenaires', 'Abonnements'] : ['Direct sales', 'Online', 'Partners', 'Subscriptions'];
     const chanV = [412000, 168000, 96000, 41000];
     let line, bars, ins = 0, built = false;
 
@@ -84,8 +85,8 @@
       for (const s of $$('#cSources span')) { s.classList.add('live'); await wait(170); }
       await wait(250); status(1);
       count($('#k1'), 717000, money); $('#k1d').textContent = '+12.4%';
-      count($('#k2'), 48213, v => Math.round(v).toLocaleString('en-US')); $('#k2d').textContent = '+8.1%';
-      count($('#k3'), 3.4, v => v.toFixed(1) + '×'); $('#k3d').textContent = window.LANG === 'fr' ? 'stable' : 'steady';
+      count($('#k2'), 12840, v => Math.round(v).toLocaleString('en-US')); $('#k2d').textContent = '+8.1%';
+      count($('#k3'), 31.6, v => v.toFixed(1) + '%'); $('#k3d').textContent = '+2.3 pts'; $('#k3d').className = 'ck-d up';
       await wait(500); status(2);
       line = echarts.init($('#cLine'), null, { renderer: 'svg' }); line.setOption(lineOpt(days));
       await wait(800);
@@ -113,7 +114,7 @@
     document.addEventListener('langchange', () => {
       if (!built) return;
       line && line.setOption(lineOpt(days)); bars && bars.setOption(barOpt());
-      $('#k3d').textContent = window.LANG === 'fr' ? 'stable' : 'steady';
+      $('#k3d').textContent = '+2.3 pts'; $('#k3d').className = 'ck-d up';
       status(3); ins = Math.max(0, ins - 1); showInsight();
     });
     addEventListener('resize', () => { line && line.resize(); bars && bars.resize(); });
@@ -236,7 +237,7 @@
     let data = [];
     function renderDays() {
       data = workdays();
-      $('#tzLabel').textContent = `(${t().yourTime}: ${userTZ.replace(/_/g, ' ')})`;
+      $('#tzLabel').textContent = `(${t().yourTime})`;
       daysEl.innerHTML = '';
       data.forEach((d, i) => {
         const dt = new Date(d.utcNoon);
@@ -279,7 +280,7 @@
       if (!f.name || !f.name.trim()) { err.textContent = t().errName; form.name.setAttribute('aria-invalid', 'true'); form.name.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email || '')) { err.textContent = t().errEmail; form.email.setAttribute('aria-invalid', 'true'); form.email.focus(); return; }
       const topic = t().topics[topicKey()], when = fmtLong(selSlot);
-      const tunisWhen = new Date(selSlot).toLocaleString('en-GB', { timeZone: 'Africa/Tunis', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' Tunis';
+      const tunisWhen = new Date(selSlot).toLocaleString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' UTC';
       const subject = t().mailSubject(topic, when);
       const body = t().mailBody(f, topic, `${when} · ${tunisWhen}`, userTZ);
       const mail = `mailto:contact.yasserchniti@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -289,6 +290,8 @@
       const done = $('#bkDone'); done.hidden = false; done.focus();
       window.location.href = mail;
     });
+    const qt = new URLSearchParams(location.search).get('topic');
+    if (qt) { const r = form.querySelector(`input[name=topic][value="${CSS.escape(qt)}"]`); if (r) r.checked = true; }
     renderDays(); summary();
     document.addEventListener('langchange', () => { renderDays(); summary(); });
   }
@@ -347,9 +350,9 @@
   /* Boot */
   if ($('#console')) {
     const startConsole = heroConsole();
-    const ready = () => { startConsole(); systemFlow(); };
-    if (window.echarts) ready(); else addEventListener('load', ready);
+    if (window.echarts) startConsole(); else addEventListener('load', startConsole);
   }
+  if ($('#flow')) systemFlow();
   theaters();
   if ($('#booker')) booking();
 })();

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lab · Yasser Chniti</title>
+<meta name="description" content="A live SQL studio in your browser: business questions answered with clean SQL, charts and insights.">
+<meta property="og:title" content="The Lab · Yasser Chniti">
+<meta property="og:description" content="From raw data to decisions. Pipelines, warehouses, metrics and dashboards, built end to end.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip2">Skip to content</a>
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="Yasser Chniti, home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="markG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3B4"/><stop offset="1" stop-color="#B8893F"/></linearGradient></defs><rect class="mb" x="7" y="23" width="6" height="11" rx="2" fill="url(#markG)" opacity=".45"/><rect class="mb mb2" x="17" y="16" width="6" height="18" rx="2" fill="url(#markG)" opacity=".7"/><rect class="mb mb3" x="27" y="9" width="6" height="25" rx="2" fill="url(#markG)" opacity=".95"/><line x1="3" y1="36.5" x2="37" y2="36.5" stroke="#C8A45D" stroke-opacity=".5"/><path class="mtrend" d="M5 20 L15 14 L25 8 L33 3"/><circle class="mdot" cx="33" cy="3" r="2" fill="#F6E3B4"/></svg>
+    <span>Yasser Chniti</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="work.html" data-i18n="nav.work">Work</a></li>
+      <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+      <li><a href="lab.html" data-i18n="nav.lab" class="active" aria-current="page">Lab</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn btn-gold btn-sm" href="book.html" data-i18n="cta.book">Book a call</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="wp-hero lab-hero wrap">
+  <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="lb.k">The Lab</span></p>
+  <h1 class="display" data-i18n-html="lb.t">Ask a business question. <em>Watch the data answer.</em></h1>
+  <p class="lede" data-i18n="lb.l">This is how I work with your data: a clear question, clean SQL, then an answer you can act on. Everything below runs live in your browser.</p>
+  <ol class="howto">
+    <li><b>1</b><span data-i18n="lb.h1">Pick a business question</span></li>
+    <li><b>2</b><span data-i18n="lb.h2">Read or edit the SQL</span></li>
+    <li><b>3</b><span data-i18n="lb.h3">Get the chart, table and insight</span></li>
+  </ol>
+</section>
+
+<section class="lab wrap" aria-label="SQL studio">
+  <aside class="lab-side">
+    <div class="lab-side-tabs" role="tablist">
+      <button type="button" role="tab" class="on" aria-selected="true" data-pane="lib" data-i18n="lb.tq">Questions</button>
+      <button type="button" role="tab" aria-selected="false" data-pane="schema" data-i18n="lb.ts">Data</button>
+    </div>
+    <div class="lab-lib" id="labLib"></div>
+    <div class="lab-schema" id="labSchema" hidden></div>
+    <p class="lab-note" data-i18n="lb.note">Sample data only: 2 tables, about 75,000 rows, generated for this demo. No client data.</p>
+  </aside>
+
+  <div class="lab-main">
+    <header class="lab-q">
+      <span class="lab-lvl" id="labQLvl">SQL</span>
+      <h2 id="labQTitle"></h2>
+      <p id="labQWhy"></p>
+    </header>
+
+    <div class="lab-editor">
+      <div class="le-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="le-file">query.sql</span>
+        <span class="le-tools">
+          <button type="button" id="labCopy" data-i18n="lb.copy">Copy</button>
+          <button type="button" id="labReset" data-i18n="lb.reset">Reset</button>
+        </span>
+      </div>
+      <div class="le-body">
+        <pre class="le-gutter" id="labGutter" aria-hidden="true">1</pre>
+        <div class="le-code">
+          <pre class="le-hl" id="labHl" aria-hidden="true"></pre>
+          <label class="sr-only" for="labSql">SQL query</label>
+          <textarea id="labSql" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="soft"></textarea>
+        </div>
+      </div>
+      <div class="le-foot">
+        <span class="lab-status" id="labStatus" role="status"></span>
+        <button class="btn btn-gold btn-sm" id="labRun" type="button"><span data-i18n="lb.run">Run query</span> <kbd>Ctrl ↵</kbd></button>
+      </div>
+    </div>
+
+    <div class="lab-out" id="labOut" hidden>
+      <div class="lo-head">
+        <div class="lab-res-tabs" role="tablist">
+          <button type="button" role="tab" class="on" aria-selected="true" data-view="chart" data-i18n="lb.chart">Chart</button>
+          <button type="button" role="tab" aria-selected="false" data-view="table" data-i18n="lb.table">Table</button>
+        </div>
+        <div class="lab-modes" id="labModes"></div>
+        <div class="lo-k"><span><b id="labKRows">0</b> <i data-i18n="lb.rows">rows</i></span><span><b id="labKCols">0</b> <i data-i18n="lb.cols">columns</i></span><span><b id="labKMs">0 ms</b></span></div>
+        <button type="button" class="lo-csv" id="labCsv" data-i18n="lb.csv">Export CSV</button>
+      </div>
+      <div class="lo-insight" id="labInsightBox" hidden><span class="spark" aria-hidden="true">✦</span><p id="labInsight"></p></div>
+      <div id="labChartWrap"><div class="lo-chart" id="labChart"></div><p class="lo-nochart" id="labNoChart" hidden data-i18n="lb.nochart">No chart for this result. Open the table.</p></div>
+      <div class="lo-table" id="labTableWrap" hidden><table id="labTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="labwhy wrap" aria-labelledby="lwTitle">
+  <h2 id="lwTitle" class="h2" data-i18n="lw.t">What this shows about how I work</h2>
+  <div class="lw-grid">
+    <div><h3 data-i18n="lw1.t">Business question first</h3><p data-i18n="lw1.d">Every query starts from a decision someone has to make, not from a table.</p></div>
+    <div><h3 data-i18n="lw2.t">Clean, readable SQL</h3><p data-i18n="lw2.d">CTEs, window functions and clear names, so your team can maintain it after me.</p></div>
+    <div><h3 data-i18n="lw3.t">Answers you can act on</h3><p data-i18n="lw3.d">A chart, the exact numbers and a one-line insight, the way your dashboards will work.</p></div>
+  </div>
+</section>
+<!-- CTA -->
+<section class="ctaband wrap" aria-labelledby="ctaTitle">
+  <h2 id="ctaTitle" class="h2" data-i18n="cb.t">Let's look at your data together.</h2>
+  <p class="sub" data-i18n="cb.s">30 minutes, free, with me directly. You leave with a clear idea of what to build first.</p>
+  <div class="actions"><a class="btn btn-gold" href="book.html" data-i18n="cta.book">Book a call</a><a class="btn btn-line" href="mailto:contact.yasserchniti@gmail.com">contact.yasserchniti@gmail.com</a></div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <span>© <span id="yr">2026</span> Yasser Chniti</span>
+  <span data-i18n="foot">Data &amp; BI engineer · working worldwide</span>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Report page" hidden>
+  <button class="lb-close" type="button" id="lbClose" data-i18n-aria="lb.close" aria-label="Close">✕</button>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/vendor/echarts.min.js" defer></script>
+<script src="js/app.js" defer></script>
+<script type="module" src="js/lab.js"></script>
+</body>
+</html>

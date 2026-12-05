@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call · Yasser Chniti</title>
+<meta name="description" content="Book a free 30-minute call with Yasser Chniti, Data & BI engineer, to discuss your data, dashboards or data platform.">
+<meta property="og:title" content="Book a call · Yasser Chniti">
+<meta property="og:description" content="From raw data to decisions. Pipelines, warehouses, metrics and dashboards, built end to end.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip2">Skip to content</a>
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="Yasser Chniti, home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="markG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3B4"/><stop offset="1" stop-color="#B8893F"/></linearGradient></defs><rect class="mb" x="7" y="23" width="6" height="11" rx="2" fill="url(#markG)" opacity=".45"/><rect class="mb mb2" x="17" y="16" width="6" height="18" rx="2" fill="url(#markG)" opacity=".7"/><rect class="mb mb3" x="27" y="9" width="6" height="25" rx="2" fill="url(#markG)" opacity=".95"/><line x1="3" y1="36.5" x2="37" y2="36.5" stroke="#C8A45D" stroke-opacity=".5"/><path class="mtrend" d="M5 20 L15 14 L25 8 L33 3"/><circle class="mdot" cx="33" cy="3" r="2" fill="#F6E3B4"/></svg>
+    <span>Yasser Chniti</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="work.html" data-i18n="nav.work">Work</a></li>
+      <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+      <li><a href="lab.html" data-i18n="nav.lab">Lab</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn btn-gold btn-sm" href="book.html" data-i18n="cta.book">Book a call</a>
+  </div>
+</header>
+
+<main id="main" class="book-page">
+<!-- BOOK -->
+<section class="book book-top" id="book" aria-labelledby="bookTitle">
+  <div class="wrap book-grid">
+    <aside class="book-me">
+      <img src="assets/yasser.jpg" alt="Yasser Chniti" width="640" height="688" loading="lazy">
+      <h2 id="bookTitle" class="h2" data-i18n="book.title">Let's look at your data together.</h2>
+      <p class="sub" data-i18n="book.sub">30 minutes, free, with me directly. You leave with a clear idea of what to build first.</p>
+      <ul class="book-facts">
+        <li data-i18n="book.f1">Monday to Friday, shown in your own time zone</li>
+        <li data-i18n="book.f2">Google Meet or Zoom</li>
+      </ul>
+    </aside>
+
+    <form class="booker" id="booker" novalidate>
+      <fieldset class="bk-step">
+        <legend data-i18n="bk.topic">What would you like to discuss?</legend>
+        <div class="topics" id="topics">
+          <label><input type="radio" name="topic" value="discovery" checked><span data-i18n="tp1">New project / discovery</span></label>
+          <label><input type="radio" name="topic" value="review"><span data-i18n="tp2">Review of my dashboards</span></label>
+          <label><input type="radio" name="topic" value="audit"><span data-i18n="tp3">Data audit &amp; architecture</span></label>
+          <label><input type="radio" name="topic" value="other"><span data-i18n="tp5">Something else</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="bk-step">
+        <legend><span data-i18n="bk.day">Pick a day</span> <span class="tz" id="tzLabel"></span></legend>
+        <div class="days" id="days" role="radiogroup"></div>
+        <div class="slots" id="slots" role="radiogroup" aria-label="Time"></div>
+      </fieldset>
+
+      <fieldset class="bk-step bk-fields">
+        <legend data-i18n="bk.you">Your details</legend>
+        <label><span data-i18n="f.name">Name</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="f.email">Work email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="f.company">Company</span><input name="company" autocomplete="organization"></label>
+        <label class="full"><span data-i18n="f.msg">What's on your mind? (optional)</span><textarea name="msg" rows="3"></textarea></label>
+      </fieldset>
+
+      <div class="bk-foot">
+        <p class="bk-summary" id="bkSummary" aria-live="polite"></p>
+        <button class="btn btn-gold" type="submit" id="bkSubmit" data-i18n="bk.submit">Request this slot</button>
+      </div>
+      <p class="bk-err" id="bkErr" role="alert"></p>
+
+      <div class="bk-done" id="bkDone" hidden tabindex="-1">
+        <h3 data-i18n="bk.done">Your email is ready to send.</h3>
+        <p data-i18n="bk.doneSub">Send it and I'll confirm the slot within 24 hours with a meeting link.</p>
+        <div class="actions">
+          <a class="btn btn-gold" id="bkMail" href="#" data-i18n="bk.openMail">Open email again</a>
+          <a class="btn btn-line" id="bkCal" href="#" target="_blank" rel="noopener" data-i18n="bk.cal">Hold it in Google Calendar</a>
+          <a class="btn btn-line" id="bkWa" href="#" target="_blank" rel="noopener" data-i18n="bk.wa">Send on WhatsApp instead</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+<section class="nextsteps wrap" aria-labelledby="nsTitle">
+  <h2 id="nsTitle" class="h3" data-i18n="ns.t">What happens after you request a slot</h2>
+  <ol class="steps steps-3">
+    <li><span class="st">01</span><h3 data-i18n="ns1.t">I confirm within 24 hours</h3><p data-i18n="ns1.d">You get a meeting link for the time you picked, or a close alternative.</p></li>
+    <li><span class="st">02</span><h3 data-i18n="ns2.t">We talk for 30 minutes</h3><p data-i18n="ns2.d">Your goals, your tools and your data. No preparation needed, no sales pitch.</p></li>
+    <li><span class="st">03</span><h3 data-i18n="ns3.t">You get a clear next step</h3><p data-i18n="ns3.d">A short written summary of what I would build first, and what it would take.</p></li>
+  </ol>
+  <p class="assure" data-i18n="ns.a">Your information is only used to reply to you. NDA available on request.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact wrap" aria-labelledby="ctTitle">
+  <h2 id="ctTitle" class="h2" data-i18n="ct.title">Prefer to write?</h2>
+  <a class="ct-mail" href="mailto:contact.yasserchniti@gmail.com">contact.yasserchniti@gmail.com</a>
+  <div class="actions">
+    <button class="btn btn-line" id="copyMail" type="button" data-i18n="ct.copy">Copy email</button>
+    <a class="btn btn-line" href="https://wa.me/21655513433" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-line" href="https://linkedin.com/in/yasser-chniti" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <span>© <span id="yr">2026</span> Yasser Chniti</span>
+  <span data-i18n="foot">Data &amp; BI engineer · working worldwide</span>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Report page" hidden>
+  <button class="lb-close" type="button" id="lbClose" data-i18n-aria="lb.close" aria-label="Close">✕</button>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
