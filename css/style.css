@@ -652,3 +652,9 @@ kbd{font-family:var(--code);font-size:.7em;padding:1px 6px;border:1px solid curr
 .ind-grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ind-any{border-style:dashed;border-color:var(--line-2);background:transparent}
 @media (max-width:900px){.ind-grid-5{grid-template-columns:minmax(0,1fr)}}
+
+/* About: refined portrait */
+.about2{grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:1000px}
+.about2-photo{width:200px;height:200px;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:1px solid rgba(200,164,93,.55);box-shadow:0 0 0 8px rgba(200,164,93,.06),0 30px 70px -30px rgba(0,0,0,.9);filter:saturate(.95)}
+.about2 .cp-lede{font-size:clamp(1.25rem,1.9vw,1.6rem);max-width:40ch}
+@media (max-width:760px){.about2{grid-template-columns:minmax(0,1fr)}.about2-photo{width:140px;height:140px}}
