@@ -66,7 +66,7 @@ window.I18N = {
     'ch.1': 'Le défi', 'ch.2': 'Le système', 'ch.3': 'Dans le détail', 'ch.4': 'Technologies',
     'ch.3s': 'Les vrais écrans, tels que livrés. Ils défilent seuls ; choisissez un onglet ou faites défiler pour explorer.',
     'nav.lab': 'Lab', 'cta.svcs': 'Voir ce que vous pouvez me confier',
-    'pl1': 'de CA modélisé', 'pl2': 'clients scorés', 'pl3': 'leads/mois suivis',
+    'pl1': 'du CA d’un client réunis dans une seule vue', 'pl2': 'clients bancaires scorés pour le risque de départ', 'pl3': 'leads par mois reliés à la dépense pub',
     'tc': 'Ingénieur Data & BI · réponse sous 24 h',
     'labt.k': 'Le Lab', 'labt.t': 'Ne me croyez pas sur parole. Interrogez les données.',
     'labt.s': 'Un vrai moteur SQL tourne dans votre navigateur sur des données d’entreprise d’exemple. Choisissez une question et voyez-la devenir une réponse, un graphique et une analyse en quelques millisecondes.',
